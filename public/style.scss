@@ -1,0 +1,94 @@
+$primary-color: #3498db;
+$danger-color: #e74c3c;
+$text-color: #333;
+$border-radius: 12px;
+
+@mixin button-style($color) {
+  padding: 10px 16px;
+  background-color: $color;
+  color: white;
+  text-decoration: none;
+  border-radius: $border-radius;
+  display: block;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  width: 100%;
+  text-align: center;
+  margin-top: 8px;
+  &:hover {
+    background-color: darken($color, 10%);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+}
+
+.form-section {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+
+  input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1px solid #ddd;
+    border-radius: $border-radius;
+    font-size: 14px;
+    color: $text-color;
+  }
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: $border-radius;
+  color: $text-color;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+  &__image {
+    width: 100%;
+    border-radius: $border-radius;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  &__title {
+    margin: 12px 0 8px;
+    font-size: 18px;
+  }
+
+  &__description {
+    font-size: 14px;
+    margin-bottom: 14px;
+    color: #666;
+  }
+
+  &__price {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 14px;
+  }
+
+  &__button {
+    @include button-style($primary-color);
+
+    &--danger {
+      @include button-style($danger-color);
+    }
+  }
+}
